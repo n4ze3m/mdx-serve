@@ -1,6 +1,6 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { Hono } from 'hono'
-import { readFileSync } from 'fs'
+import { readFileSync, existsSync } from 'fs'
 import { compile } from '@mdx-js/mdx'
 import * as runtime from 'react/jsx-runtime'
 import { renderToString } from 'react-dom/server'
@@ -8,6 +8,12 @@ import { renderToString } from 'react-dom/server'
 const filepath = process.argv[2]
 if (!filepath) {
   console.error('Usage: mdx-serve <file.mdx>')
+  console.error('Example: mdx-serve README.md')
+  process.exit(1)
+}
+
+if (!existsSync(filepath)) {
+  console.error(`Error: File '${filepath}' not found`)
   process.exit(1)
 }
 

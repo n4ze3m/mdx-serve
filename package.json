@@ -1,8 +1,19 @@
 {
   "name": "mdx-serve",
+  "version": "1.0.0",
+  "description": "A CLI tool to serve and preview MDX files",
   "module": "index.ts",
   "type": "module",
-  "private": true,
+  "bin": {
+    "mdx-serve": "./index.ts"
+  },
+  "scripts": {
+    "build": "bun build index.ts --outdir dist --target node",
+    "start": "bun index.ts"
+  },
+  "keywords": ["mdx", "serve", "preview", "cli"],
+  "author": "n4ze3m",
+  "license": "MIT",
   "devDependencies": {
     "@types/bun": "latest",
     "@types/react": "^19.1.13",
